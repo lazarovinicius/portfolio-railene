@@ -1793,3 +1793,401 @@ button:disabled {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =========================================
+   POR QUE CONTRATAR UM STORYMAKER
+========================================= */
+
+.why-storymaker {
+
+    padding: 85px 0 70px;
+
+    background: linear-gradient(
+        135deg,
+        #101010 0%,
+        #24191d 50%,
+        #171717 100%
+    );
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+/* CABEÇALHO DA SEÇÃO */
+
+.why-heading {
+
+    max-width: 800px;
+    margin: 0 auto 50px;
+
+    text-align: center;
+
+}
+
+.why-label {
+
+    display: block;
+
+    color: var(--gold);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    margin-bottom: 22px;
+
+}
+
+.why-heading h2 {
+
+    font-family: var(--font-title);
+    font-size: clamp(50px, 6vw, 80px);
+    font-weight: 400;
+    line-height: 1;
+
+}
+
+.why-heading h2 em {
+
+    color: var(--gold);
+    font-weight: 400;
+
+}
+
+.why-heading p {
+
+    max-width: 580px;
+
+    color: var(--gray);
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    margin: 25px auto 0;
+
+}
+
+
+/* GRID DOS BENEFÍCIOS */
+
+.why-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+
+/* CARTÕES */
+
+.why-card {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 30px 24px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(112, 38, 56, 0.14),
+        rgba(255, 255, 255, 0.02)
+    );
+
+    border: 1px solid var(--border);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+
+/* ÍCONES E NUMERAÇÃO */
+
+.why-card-top {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+
+}
+
+.why-card-top svg {
+
+    width: 36px;
+    height: 36px;
+
+    color: var(--gold);
+
+}
+
+.why-card-top span {
+
+    color: var(--gold);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+}
+
+
+/* TEXTOS DOS CARTÕES */
+
+.why-card h3 {
+
+    color: var(--cream);
+
+    font-family: var(--font-title);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.15;
+
+    margin-bottom: 18px;
+
+}
+
+.why-card p {
+
+    color: var(--gray);
+
+    font-size: 12px;
+    line-height: 1.9;
+
+    flex: 1;
+
+}
+
+.why-card-line {
+
+    display: block;
+
+    width: 35px;
+    height: 1px;
+
+    background: var(--gold);
+
+    margin-top: 25px;
+
+    transition: width 0.3s ease;
+
+}
+
+
+/* EFEITOS NO COMPUTADOR */
+
+@media (hover: hover) {
+
+    .why-card:hover {
+
+        transform: translateY(-7px);
+
+        border-color: var(--gold);
+
+        box-shadow: 0 15px 35px
+            rgba(0, 0, 0, 0.25);
+
+    }
+
+    .why-card:hover .why-card-line {
+
+        width: 70px;
+
+    }
+
+}
+
+
+/* FRASE FINAL */
+
+.why-footer {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    margin-top: 45px;
+    padding-top: 35px;
+
+    border-top: 1px solid var(--border);
+
+}
+
+.why-footer p {
+
+    font-family: var(--font-title);
+    font-size: clamp(26px, 3.5vw, 38px);
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    margin-bottom: 28px;
+
+}
+
+.why-footer p em {
+
+    display: block;
+
+    color: var(--gold);
+
+    font-weight: 400;
+
+}
+
+
+/* RESPONSIVIDADE — NOTEBOOKS E TABLETS */
+
+@media (max-width: 1100px) {
+
+    .why-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .why-card {
+
+        padding: 28px;
+
+    }
+
+}
+
+
+/* RESPONSIVIDADE — CELULARES */
+
+@media (max-width: 768px) {
+
+    .why-storymaker {
+
+        padding: 55px 0 45px;
+
+    }
+
+    .why-heading {
+
+        margin-bottom: 30px;
+
+    }
+
+    .why-heading h2 {
+
+        font-size: clamp(40px, 10vw, 65px);
+
+    }
+
+    .why-label {
+
+        font-size: 9px;
+        letter-spacing: 2px;
+
+    }
+
+    .why-heading p {
+
+        font-size: 12px;
+
+    }
+
+    .why-grid {
+
+        gap: 12px;
+
+    }
+
+    .why-card {
+
+        padding: 20px 15px;
+
+    }
+
+    .why-card-top {
+
+        margin-bottom: 20px;
+
+    }
+
+    .why-card-top svg {
+
+        width: 28px;
+        height: 28px;
+
+    }
+
+    .why-card h3 {
+
+        font-size: 25px;
+
+        margin-bottom: 12px;
+
+    }
+
+    .why-card p {
+
+        font-size: 11px;
+        line-height: 1.8;
+
+    }
+
+    .why-footer {
+
+        margin-top: 30px;
+        padding-top: 25px;
+
+    }
+
+}
+
+
+/* CELULARES MENORES */
+
+@media (max-width: 380px) {
+
+    .why-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .why-card {
+
+        padding: 25px;
+
+    }
+
+}
+
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .why-card,
+    .why-card-line {
+
+        transition: none;
+
+    }
+
+    .why-card:hover {
+
+        transform: none;
+
+    }
+
+}
