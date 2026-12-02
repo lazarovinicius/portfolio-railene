@@ -3364,3 +3364,35 @@ button:disabled {
     object-fit: cover;
     object-position: center;
 }
+
+/* =========================================
+   ANIMAÇÕES DE ENTRADA - SCROLL REVEAL
+========================================= */
+
+.reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s ease;
+
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready .reveal.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Acessibilidade: movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reveal-ready .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}

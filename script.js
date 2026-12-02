@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     atualizarAno();
     iniciarCarrossel();
     iniciarVideos();
+    iniciarAnimacoes();
 
 });
 
@@ -958,6 +959,81 @@ function iniciarVideos() {
 
     console.log(
         `Player iniciado com ${projectPhones.length} vídeos.`
+    );
+
+}
+
+// =========================================
+// 06. ANIMAÇÕES DE SCROLL REVEAL
+// =========================================
+
+function iniciarAnimacoes() {
+
+    if (!('IntersectionObserver' in window)) return;
+
+    if (
+        window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
+    ) return;
+
+    const elementos = document.querySelectorAll(`
+        .about-visual,
+        .about-information,
+        .specialty-item,
+        .why-heading,
+        .why-card,
+        .why-footer,
+        .services-heading,
+        .service-card,
+        .portfolio-heading
+    `);
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        'reveal-visible'
+                    );
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.08
+        }
+    );
+
+    elementos.forEach(elemento => {
+
+        // Preserva elementos já visíveis na tela.
+
+        if (
+            elemento.getBoundingClientRect().top <
+            window.innerHeight
+        ) return;
+
+        elemento.classList.add('reveal');
+
+        observer.observe(elemento);
+
+        elemento.addEventListener('focusin', () => {
+            elemento.classList.add('reveal-visible');
+            observer.unobserve(elemento);
+        });
+
+    });
+
+    document.documentElement.classList.add(
+        'reveal-ready'
     );
 
 }
