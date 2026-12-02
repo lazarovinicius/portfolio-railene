@@ -955,38 +955,6 @@ function iniciarVideos() {
     });
 
 
-    // =====================================
-    // DIAGNÓSTICO DAS PRÉVIAS
-    // =====================================
-
-    document.querySelectorAll('.project-preview')
-        .forEach(preview => {
-
-            preview.muted = true;
-            preview.playsInline = true;
-
-            function reportPreviewError() {
-
-                console.warn(
-                    'Erro ao carregar prévia:',
-                    preview.getAttribute('src')
-                );
-
-            }
-
-            preview.addEventListener(
-                'error',
-                reportPreviewError
-            );
-
-            if (preview.error) {
-
-                reportPreviewError();
-
-            }
-
-        });
-
 
     console.log(
         `Player iniciado com ${projectPhones.length} vídeos.`
