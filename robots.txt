@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lazarovinicius.github.io/portfolio-railene/sitemap.xml
+Sitemap: https://railenevideomaker.netlify.app/sitemap.xml
